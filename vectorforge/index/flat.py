@@ -32,7 +32,9 @@ class FlatIndex:
             rank_scores = -scores
 
         else:
-            norms = np.linalg.norm(X, axis=1) * np.linalg.norm(q)
+            x_norms = np.sqrt(np.sum(X * X, axis=1))
+            q_norm = np.sqrt(np.sum(q * q))
+            norms = x_norms * q_norm
 
             scores = np.divide(
                 X @ q,
