@@ -15,6 +15,10 @@ class VectorStore:
         return vid in self.id_to_row
 
     def add(self, ids:list , vectors: np.ndarray):
+
+        if not np.isfinite(vectors).all():
+            raise ValueError("Vectors must contain only finite values")
+        
         vectors = np.asarray(vectors, dtype=np.float32)
         if vectors.ndim!=2 or vectors.shape[1]!=self.dim :
             raise ValueError("Wrong vector dimension")
